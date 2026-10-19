@@ -47,3 +47,6 @@ next-env.d.ts
 !.env.example
 /audit/after
 /audit/unused.txt
+
+.vercel
+.env*
