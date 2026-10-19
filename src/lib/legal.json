@@ -1,0 +1,626 @@
+{
+ "privacy": {
+  "title": "Privacy Policy",
+  "blocks": [
+   [
+    "h2",
+    "Who are we?"
+   ],
+   [
+    "p",
+    "This website is used to present Lovina Beach Estate and its villas, arrangements, services and partnership opportunities."
+   ],
+   [
+    "p",
+    "When you contact us through this website, we process the information you provide to us."
+   ],
+   [
+    "h2",
+    "What information do we collect?"
+   ],
+   [
+    "p",
+    "We may process personal data when you:"
+   ],
+   [
+    "li",
+    "submit the contact form;"
+   ],
+   [
+    "li",
+    "submit the partner form;"
+   ],
+   [
+    "li",
+    "make an enquiry about availability, stays, events or partnerships;"
+   ],
+   [
+    "li",
+    "continue through external booking or contact options."
+   ],
+   [
+    "p",
+    "Depending on the form, we may receive the following information:"
+   ],
+   [
+    "li",
+    "name;"
+   ],
+   [
+    "li",
+    "email address;"
+   ],
+   [
+    "li",
+    "phone or WhatsApp number;"
+   ],
+   [
+    "li",
+    "country or region;"
+   ],
+   [
+    "li",
+    "preferred arrival and departure dates;"
+   ],
+   [
+    "li",
+    "number of guests;"
+   ],
+   [
+    "li",
+    "type of enquiry;"
+   ],
+   [
+    "li",
+    "company or partner information, if provided by you;"
+   ],
+   [
+    "li",
+    "your message or additional details."
+   ],
+   [
+    "p",
+    "We use this information only to respond to your enquiry and, where relevant, to continue communication with you."
+   ],
+   [
+    "h2",
+    "Forms and email"
+   ],
+   [
+    "p",
+    "Enquiries submitted through the website are forwarded to us by email. The email address you provide may be used as the reply-to address, so we can respond directly to your enquiry."
+   ],
+   [
+    "p",
+    "You may also receive a short confirmation email after submitting your enquiry."
+   ],
+   [
+    "h2",
+    "Bookings through third parties"
+   ],
+   [
+    "p",
+    "For availability, prices or bookings, this website may link to or use external booking software, such as Beds24."
+   ],
+   [
+    "p",
+    "When you continue through an external booking page, that provider may collect and process your data under its own terms and privacy policy."
+   ],
+   [
+    "h2",
+    "Analytics and tracking"
+   ],
+   [
+    "p",
+    "This website may use Google Tag Manager and related analytics or marketing tools. These tools can help us understand how the website is used, such as which pages are visited and how visitors interact with the website."
+   ],
+   [
+    "p",
+    "We use this information to improve the website, visibility and user experience."
+   ],
+   [
+    "h2",
+    "Videos and external content"
+   ],
+   [
+    "p",
+    "Some pages may include videos or external content, for example from YouTube. When you view or activate this content, the external provider may process data such as your IP address, browser details and viewing behaviour."
+   ],
+   [
+    "h2",
+    "Who do we share data with?"
+   ],
+   [
+    "p",
+    "We do not sell your personal data."
+   ],
+   [
+    "p",
+    "We only share data where this is necessary for:"
+   ],
+   [
+    "li",
+    "the technical operation of the website;"
+   ],
+   [
+    "li",
+    "receiving and responding to enquiries;"
+   ],
+   [
+    "li",
+    "email delivery;"
+   ],
+   [
+    "li",
+    "analytics and website improvement;"
+   ],
+   [
+    "li",
+    "booking or availability functionality through external providers."
+   ],
+   [
+    "p",
+    "This may include service providers such as hosting providers, email services, Microsoft Graph/Microsoft 365, Google Tag Manager, YouTube and Beds24."
+   ],
+   [
+    "h2",
+    "How long do we keep data?"
+   ],
+   [
+    "p",
+    "We do not keep personal data longer than necessary for the purpose for which it was received."
+   ],
+   [
+    "p",
+    "Form enquiries are kept for as long as reasonably necessary to handle the enquiry, answer follow-up questions or keep track of any arrangements made."
+   ],
+   [
+    "h2",
+    "Security"
+   ],
+   [
+    "p",
+    "We take appropriate technical and organisational measures to protect personal data against loss, misuse, unauthorised access and unwanted disclosure."
+   ],
+   [
+    "h2",
+    "Your rights"
+   ],
+   [
+    "p",
+    "You can contact us if you wish to:"
+   ],
+   [
+    "li",
+    "know which personal data we process about you;"
+   ],
+   [
+    "li",
+    "have your data corrected;"
+   ],
+   [
+    "li",
+    "have your data deleted;"
+   ],
+   [
+    "li",
+    "object to processing;"
+   ],
+   [
+    "li",
+    "withdraw previously given consent."
+   ],
+   [
+    "p",
+    "Please send your request by email to:"
+   ],
+   [
+    "p",
+    "[email protected]"
+   ],
+   [
+    "h2",
+    "Changes"
+   ],
+   [
+    "p",
+    "This Privacy Policy may be updated when the website, services or systems we use change."
+   ],
+   [
+    "p",
+    "Last updated: 01-09-2026"
+   ]
+  ]
+ },
+ "cookies": {
+  "title": "Cookie Policy",
+  "blocks": [
+   [
+    "h2",
+    "What are cookies?"
+   ],
+   [
+    "p",
+    "Cookies are small text files that may be placed on your device by a website. They are used to make a website work properly, remember preferences or understand how the website is used."
+   ],
+   [
+    "h2",
+    "Which cookies do we use?"
+   ],
+   [
+    "p",
+    "This website may use the following types of cookies and similar technologies."
+   ],
+   [
+    "h2",
+    "Necessary cookies"
+   ],
+   [
+    "p",
+    "Necessary cookies are required for the technical operation of the website. For example, they may support security, forms, language settings or correct page loading."
+   ],
+   [
+    "p",
+    "These cookies are used only for the operation of the website."
+   ],
+   [
+    "h2",
+    "Functional cookies"
+   ],
+   [
+    "p",
+    "Functional cookies may be used to remember preferences, such as language choice or previously selected settings."
+   ],
+   [
+    "p",
+    "These cookies make the website easier to use, but are not always strictly necessary."
+   ],
+   [
+    "h2",
+    "Analytical cookies"
+   ],
+   [
+    "p",
+    "We may use analytical cookies to understand how visitors use the website. This may include information about visited pages, clicks, device type, browser and general location."
+   ],
+   [
+    "p",
+    "Google Tag Manager may be used for this, possibly in combination with Google Analytics or similar tools."
+   ],
+   [
+    "p",
+    "This information helps us improve the website."
+   ],
+   [
+    "h2",
+    "Marketing cookies"
+   ],
+   [
+    "p",
+    "If marketing tags are activated through Google Tag Manager, marketing cookies may be placed. These may be used to measure advertising campaigns or make advertising more relevant."
+   ],
+   [
+    "p",
+    "Marketing cookies are only used to the extent that such tags are actually enabled on the website or through the tag manager."
+   ],
+   [
+    "h2",
+    "External content"
+   ],
+   [
+    "p",
+    "The website may show videos or external elements, for example from YouTube. When this content is loaded or played, the external provider may use cookies or similar technologies."
+   ],
+   [
+    "h2",
+    "Booking functionality"
+   ],
+   [
+    "p",
+    "When you continue to an external booking page or use booking functionality from third parties, such as Beds24, those third parties may place their own cookies. Their own cookie and privacy policies apply."
+   ],
+   [
+    "h2",
+    "Managing or deleting cookies"
+   ],
+   [
+    "p",
+    "You can block or delete cookies through your browser settings. Please note that some parts of the website may not work as well if cookies are disabled."
+   ],
+   [
+    "p",
+    "More information can be found in the settings or help section of your browser."
+   ],
+   [
+    "h2",
+    "Changes"
+   ],
+   [
+    "p",
+    "This Cookie Policy may be updated when the website or tools we use change."
+   ],
+   [
+    "p",
+    "Last updated: 01-09-2026"
+   ]
+  ]
+ },
+ "disclaimer": {
+  "title": "Disclaimer",
+  "blocks": [
+   [
+    "h2",
+    "General information"
+   ],
+   [
+    "p",
+    "The information on this website is intended as a general presentation of Lovina Beach Estate, its villas, facilities, services, arrangements and partnership opportunities."
+   ],
+   [
+    "p",
+    "We do our best to keep the information current, complete and accurate. However, errors, outdated information or omissions may occur."
+   ],
+   [
+    "p",
+    "No rights can be derived from the content of this website."
+   ],
+   [
+    "h2",
+    "Availability, prices and bookings"
+   ],
+   [
+    "p",
+    "Information about availability, prices, arrangements and bookings is indicative unless confirmed otherwise."
+   ],
+   [
+    "p",
+    "Final availability, prices and conditions may depend on the season, length of stay, group size, selected villas, events, services and external booking systems."
+   ],
+   [
+    "p",
+    "A booking or enquiry is only final once it has been confirmed in writing."
+   ],
+   [
+    "h2",
+    "Images and descriptions"
+   ],
+   [
+    "p",
+    "Photos, videos and descriptions are intended to give an impression of the location, villas and facilities. The actual situation may differ in certain respects, for example due to maintenance, seasonal conditions, furnishing, weather circumstances or changes to the accommodation."
+   ],
+   [
+    "h2",
+    "External links"
+   ],
+   [
+    "p",
+    "This website may contain links to external websites, booking pages, videos or third-party services."
+   ],
+   [
+    "p",
+    "We are not responsible for the content, operation, availability or terms of external websites or services."
+   ],
+   [
+    "h2",
+    "Liability"
+   ],
+   [
+    "p",
+    "We are not liable for damage resulting from the use of this website, the unavailability of the website, incorrect or incomplete information, or the use of external websites to which this website refers."
+   ],
+   [
+    "p",
+    "This applies to the extent that limitation of liability is permitted by law."
+   ],
+   [
+    "h2",
+    "Intellectual property"
+   ],
+   [
+    "p",
+    "All texts, photos, videos, logos, design and other content on this website may not be copied, distributed or used for commercial purposes without prior permission."
+   ],
+   [
+    "p",
+    "You may link to this website, provided this is done in a correct and non-misleading manner."
+   ],
+   [
+    "h2",
+    "Changes"
+   ],
+   [
+    "p",
+    "We may change the content of this website and this disclaimer at any time."
+   ],
+   [
+    "p",
+    "Last updated: 01-09-2026"
+   ]
+  ]
+ },
+ "partners": {
+  "title": "Partner with Lovina Beach Estate",
+  "blocks": [
+   [
+    "p",
+    "Work with a private beachfront estate in North Bali — three luxury villas, flexible combinations and a local team for families, retreats, weddings and group travel."
+   ],
+   [
+    "h2",
+    "Partner enquiry"
+   ],
+   [
+    "li",
+    "Commission-based partnership"
+   ],
+   [
+    "li",
+    "Personal contact with a dedicated point of reference"
+   ],
+   [
+    "li",
+    "Fast, tailored quotations"
+   ],
+   [
+    "li",
+    "Flexible villa combinations from one villa to full-estate buyout"
+   ],
+   [
+    "li",
+    "Local team on site before and during the stay"
+   ],
+   [
+    "li",
+    "Private chef, transport, boat trips, excursions and event services available"
+   ],
+   [
+    "li",
+    "Support for complex group, wedding and retreat enquiries"
+   ],
+   [
+    "h2",
+    "Who it is for"
+   ],
+   [
+    "p",
+    "We work with professional partners who serve clients looking for privacy, space and a polished estate setting in North Bali."
+   ],
+   [
+    "li",
+    "Travel agencies"
+   ],
+   [
+    "li",
+    "Wedding planners"
+   ],
+   [
+    "li",
+    "Yoga retreat organizers"
+   ],
+   [
+    "li",
+    "Corporate retreat organizers"
+   ],
+   [
+    "li",
+    "DMCs"
+   ],
+   [
+    "li",
+    "Luxury travel advisors"
+   ],
+   [
+    "h2",
+    "Our accommodation"
+   ],
+   [
+    "p",
+    "Three private villas within one estate can be booked individually or combined for larger groups and celebrations."
+   ],
+   [
+    "li",
+    "Villa 1 - The Beachfront Villa — 6 bedrooms"
+   ],
+   [
+    "li",
+    "Villa 2 - The Horizon Villa — 4 bedrooms"
+   ],
+   [
+    "li",
+    "Villa 3 - The Hillview Villa — 9 bedrooms"
+   ],
+   [
+    "li",
+    "Estate combinations up to 19 bedrooms / 38 guests"
+   ],
+   [
+    "h2",
+    "Suitable for"
+   ],
+   [
+    "p",
+    "The estate supports a wide range of travel products — from intimate family holidays to large destination events."
+   ],
+   [
+    "li",
+    "Family holidays and multi-generational travel"
+   ],
+   [
+    "li",
+    "Destination weddings and celebrations"
+   ],
+   [
+    "li",
+    "Yoga and wellness retreats"
+   ],
+   [
+    "li",
+    "Business retreats and incentive groups"
+   ],
+   [
+    "li",
+    "Exclusive estate buyouts"
+   ],
+   [
+    "h2",
+    "How it works"
+   ],
+   [
+    "p",
+    "We keep the process straightforward so you can respond quickly to your clients."
+   ],
+   [
+    "li",
+    "Submit the partner form or contact us directly."
+   ],
+   [
+    "li",
+    "Tell us what your client is looking for — dates, group size and occasion."
+   ],
+   [
+    "li",
+    "Receive a tailored proposal within 24 hours on business days."
+   ],
+   [
+    "li",
+    "Our local team handles coordination and support during the stay in Bali."
+   ],
+   [
+    "h2",
+    "Downloads"
+   ],
+   [
+    "p",
+    "Download our brochures for weddings, yoga retreats and business retreats."
+   ],
+   [
+    "p",
+    "Ceremony settings, guest accommodation and celebration options at Lovina Beach Estate."
+   ],
+   [
+    "p",
+    "PDF preview is not shown on smaller screens. Download the brochure below."
+   ],
+   [
+    "p",
+    "Spaces, villa configurations and practical information for yoga and wellness retreats."
+   ],
+   [
+    "p",
+    "PDF preview is not shown on smaller screens. Download the brochure below."
+   ],
+   [
+    "p",
+    "Meeting spaces, accommodation options and retreat arrangements for business groups."
+   ],
+   [
+    "p",
+    "PDF preview is not shown on smaller screens. Download the brochure below."
+   ],
+   [
+    "p",
+    "High-resolution photos are available on request."
+   ]
+  ]
+ }
+}

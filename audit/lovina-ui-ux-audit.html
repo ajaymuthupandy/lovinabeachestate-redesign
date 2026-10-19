@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovina UI/UX Audit</title>
+<style>
+  :root {
+    --bg: #f3f3f3; --surface: #ffffff; --ink: #111111; --muted: #555555;
+    --line: #e2ddd2; --gold: #b8932c; --turq: #00a7b5;
+    --crit: #b42318; --high: #c4540a; --med: #8a6d00; --low: #3b6b8a;
+    --crit-bg: #fde8e6; --high-bg: #fdeedd; --med-bg: #fbf3d2; --low-bg: #e4eff6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111111; --surface: #1b1b1b; --ink: #f1f1f1; --muted: #a8a8a8;
+      --line: #2c2c2c; --gold: #d8b24a; --turq: #00c9d9;
+      --crit: #ff8a80; --high: #ffb067; --med: #e8cd63; --low: #8cc4e8;
+      --crit-bg: #3a1714; --high-bg: #3a2512; --med-bg: #332b0c; --low-bg: #142a38;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111111; --surface: #1b1b1b; --ink: #f1f1f1; --muted: #a8a8a8;
+    --line: #2c2c2c; --gold: #d8b24a; --turq: #00c9d9;
+    --crit: #ff8a80; --high: #ffb067; --med: #e8cd63; --low: #8cc4e8;
+    --crit-bg: #3a1714; --high-bg: #3a2512; --med-bg: #332b0c; --low-bg: #142a38;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  header.top { background: #111; color: #fff; padding: 40px 0 32px; }
+  header.top h1 { margin: 0; font-weight: 300; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(26px, 4vw, 40px); }
+  header.top p { margin: 10px 0 0; color: #cfcfcf; max-width: 70ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-size: 14px; color: #bdbdbd; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 24px 0 0; }
+  .stat { background: var(--surface); padding: 14px 16px; }
+  .stat b { display: block; font-size: 30px; font-weight: 300; line-height: 1.1; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .stat.crit b { color: var(--crit); } .stat.high b { color: var(--high); } .stat.med b { color: var(--med); } .stat.low b { color: var(--low); } .stat.ok b { color: var(--turq); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 16px 0; font-size: 15px; }
+  nav.toc a { color: var(--ink); }
+  h2 { font-weight: 300; text-transform: uppercase; letter-spacing: .08em; font-size: 24px; margin: 36px 0 12px; }
+  .issue { background: var(--surface); margin: 0 0 6px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto auto 1fr; gap: 6px 24px; }
+  .issue h3 { margin: 0; font-size: 18px; font-weight: 600; grid-column: 1; }
+  .issue .tags { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+  .tag { padding: 2px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+  .sev { font-weight: 600; }
+  .sev.crit { background: var(--crit-bg); color: var(--crit); } .sev.high { background: var(--high-bg); color: var(--high); }
+  .sev.med { background: var(--med-bg); color: var(--med); } .sev.low { background: var(--low-bg); color: var(--low); }
+  .issue dl { grid-column: 1; margin: 6px 0 0; display: grid; grid-template-columns: 78px 1fr; gap: 4px 12px; font-size: 15px; }
+  .issue dt { color: var(--muted); }
+  .issue dd { margin: 0; }
+  .shots { grid-column: 2; grid-row: 1 / -1; display: grid; gap: 6px; align-content: start; }
+  .shots a { display: block; }
+  .shots img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--bg); }
+  .shots .m img { aspect-ratio: 9 / 12; }
+  .shots small { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--turq); font-weight: 600; }
+  .status { background: var(--surface); padding: 4px 20px 18px; margin-top: 24px; border-left: 3px solid var(--turq); }
+  .status h2 { margin-top: 16px; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .issue { grid-template-columns: 1fr; }
+    .shots { grid-column: 1; grid-row: auto; grid-template-columns: 1fr 1fr; }
+    .issue dl { grid-template-columns: 1fr; }
+    .issue dt { margin-top: 6px; }
+    table { font-size: 14px; } th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Lovina Beach Estate — UI / UX audit</h1>
+    <p>Full-page review of the redesigned single-page site, tested in Chrome with agent-browser (Vercel Labs) at desktop 1440×900 and phone 390×844. Every finding has a screenshot, the reason it matters, and the fix.</p>
+    <div class="meta"><span>Build: Next.js 16 production (<code>next start</code>)</span><span>Date: 19 Oct 2026</span><span>Screenshots: <code>audit/screenshots/</code></span></div>
+    <div class="stats">
+      <div class="stat crit"><b>1</b><span>Critical</span></div>
+      <div class="stat high"><b>6</b><span>High</span></div>
+      <div class="stat med"><b>14</b><span>Medium</span></div>
+      <div class="stat low"><b>9</b><span>Low</span></div>
+      <div class="stat ok"><b>8</b><span>Checks passed</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="status">
+    <h2>Status: all 30 issues fixed</h2>
+    <p>Fixed on 19 Oct 2026 without changing the design, colours, fonts or alignment. After-fix screenshots are in <code>audit/after/</code> (<code>d-NN</code> desktop, <code>m-NN</code> phone). The enquiry form now posts to <code>/api/enquiry</code>; it emails the estate once <code>RESEND_API_KEY</code> is set in Vercel, and until then it offers the visitor an email fallback.</p>
+  </section>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#critical">Critical &amp; high</a><a href="#medium">Medium</a><a href="#low">Low</a><a href="#passed">Passed checks</a><a href="#optimisation">Storage &amp; performance</a>
+  </nav>
+
+  <h2 id="critical">Critical &amp; high</h2>
+
+  <article class="issue">
+    <h3>The enquiry form doesn't send anything, it only opens an email app</h3>
+    <div class="tags"><span class="tag sev crit">Critical</span><span class="tag">UX / conversion</span><span class="tag">Plan your stay</span></div>
+    <dl><dt>Problem</dt><dd>“Send enquiry” builds a <code>mailto:</code> link. Visitors without a mail app set up (most phones in browsers, all work PCs with webmail) see nothing happen, and there is no on-page confirmation. Enquiries are the site's only goal, so leads are lost silently.</dd>
+    <dt>Fix</dt><dd>Post the form to a Vercel route handler that sends email (e.g. Resend) or to a form service; show a success state and an error state in place.</dd></dl>
+    <div class="shots"><a href="screenshots/d-11.jpg"><img src="screenshots/d-11.jpg" alt="Enquiry form on desktop"></a><small>d-11 · enquiry form</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Hero headline is hard to read over the bright roofs</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Legibility</span><span class="tag">Hero</span></div>
+    <dl><dt>Problem</dt><dd>The headline is set in weight 200 white type and sits directly on the light-grey roofs and white villa. The dark scrim only starts lower down. On phones “PRIVATE BEACH ESTATE” almost disappears.</dd>
+    <dt>Fix</dt><dd>Use weight 300 for the h1, extend the scrim up behind the headline block, or push the text lower over the sea. Check contrast ≥ 4.5:1 against the lightest pixels behind it.</dd></dl>
+    <div class="shots"><a href="screenshots/d-00.jpg"><img src="screenshots/d-00.jpg" alt="Hero desktop"></a><a class="m" href="screenshots/m-00.jpg"><img src="screenshots/m-00.jpg" alt="Hero phone"></a><small>d-00 · m-00</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Villa details on phones wrap into three lines over a busy photo</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Legibility / congestion</span><span class="tag">Our villas</span></div>
+    <dl><dt>Problem</dt><dd>“VILLA 1 · 6 BEDROOMS · MAX. 12 GUESTS” is gold, widely tracked capitals; at 390px it wraps to 2–3 lines and runs into the pool and sky behind it. Heading, meta, sentence and thumbnails are all stacked on the photo, so the card bottom feels crowded.</dd>
+    <dt>Fix</dt><dd>On phones put the text on a solid dark band below the photo, reduce tracking to ~0.12em and split into “6 bedrooms · 12 guests”.</dd></dl>
+    <div class="shots"><a class="m" href="screenshots/m-02.jpg"><img src="screenshots/m-02.jpg" alt="Villas phone"></a><a class="m" href="screenshots/m-03.jpg"><img src="screenshots/m-03.jpg" alt="Villas phone 2"></a><small>m-02 · m-03</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>EN / NL look like buttons but do nothing</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Dead UI</span><span class="tag">Header</span></div>
+    <dl><dt>Problem</dt><dd>The language switch is visible in the header but is plain text. Dutch visitors (an important market for this estate) will click NL and nothing happens.</dd>
+    <dt>Fix</dt><dd>Either remove it until a Dutch version exists, or add <code>/nl</code> with translated copy (Next.js i18n routing).</dd></dl>
+    <div class="shots"><a href="screenshots/after-hero.jpg"><img src="screenshots/after-hero.jpg" alt="Header"></a><small>header</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Footer legal links take visitors to the old site</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Navigation</span><span class="tag">Footer</span></div>
+    <dl><dt>Problem</dt><dd>Privacy, Cookies, Disclaimer and Partners open pages on lovinabeachestate.com in the old design. It breaks the experience and contradicts the earlier decision to stop linking to the original site.</dd>
+    <dt>Fix</dt><dd>Add simple <code>/privacy</code>, <code>/cookies</code>, <code>/disclaimer</code> pages in this project (or a modal), then point the links there.</dd></dl>
+    <div class="shots"><a href="screenshots/d-12.jpg"><img src="screenshots/d-12.jpg" alt="Footer"></a><small>d-12 · footer</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Events section takes over the scroll for about three screens</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Scroll-jacking</span><span class="tag">Weddings &amp; retreats</span></div>
+    <dl><dt>Problem</dt><dd>The pinned sideways scroll converts ~2,000px of vertical scrolling into horizontal movement. Visitors who want to skip ahead feel stuck, the scrollbar jumps, and trackpad users can't swipe sideways naturally.</dd>
+    <dt>Fix</dt><dd>Shorten the track to ~1.5 screens (fewer, wider cards), or replace with a native swipe carousel with snap points plus arrow buttons.</dd></dl>
+    <div class="shots"><a href="screenshots/d-05.jpg"><img src="screenshots/d-05.jpg" alt="Events step 1"></a><a href="screenshots/d-06.jpg"><img src="screenshots/d-06.jpg" alt="Events step 2"></a><small>d-05 · d-06</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>The phone enquiry form is long and the fields are hard to see</h3>
+    <div class="tags"><span class="tag sev high">High</span><span class="tag">Form UX / contrast</span><span class="tag">Plan your stay</span></div>
+    <dl><dt>Problem</dt><dd>Nine fields stack in one column (about two full screens). Fields are 8% white on a photo with a 40% white underline, so empty inputs barely show; labels are 13px spaced capitals.</dd>
+    <dt>Fix</dt><dd>Put arrival/departure side by side, make phone optional and collapsed, raise field fill to ~14% with a solid 1px border, use sentence-case labels.</dd></dl>
+    <div class="shots"><a class="m" href="screenshots/m-11.jpg"><img src="screenshots/m-11.jpg" alt="Form phone"></a><a class="m" href="screenshots/m-12.jpg"><img src="screenshots/m-12.jpg" alt="Form phone 2"></a><small>m-11 · m-12</small></div>
+  </article>
+
+  <h2 id="medium">Medium</h2>
+
+  <article class="issue">
+    <h3>The logo appears three times, twice at billboard size</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Repetition</span><span class="tag">Name band, footer</span></div>
+    <dl><dt>Problem</dt><dd>Header logo, the full-width “LOVINA” photo band, then a footer logo that fills ~70% of the last screen. Each repeat lowers its impact, and the footer mark pushes the useful footer content apart.</dd>
+    <dt>Fix</dt><dd>Keep the photo band (it's the strongest moment) and cap the footer logo at ~600px wide, or replace it with a single line wordmark.</dd></dl>
+    <div class="shots"><a href="screenshots/d-01.jpg"><img src="screenshots/d-01.jpg" alt="Name band"></a><a href="screenshots/d-12.jpg"><img src="screenshots/d-12.jpg" alt="Footer logo"></a><small>d-01 · d-12</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Header logo text is too small to read once scrolled</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Legibility</span><span class="tag">Header</span></div>
+    <dl><dt>Problem</dt><dd>At 124px wide, “BEACH ESTATE” and “BALI” render about 6–7px tall.</dd>
+    <dt>Fix</dt><dd>Keep the logo at 150px when the bar is solid, or show only “LOVINA” plus the waves in the compact header.</dd></dl>
+    <div class="shots"><a href="screenshots/d-03.jpg"><img src="screenshots/d-03.jpg" alt="Compact header"></a><small>d-03</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Site-plan labels are 8px and the plan is small</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Legibility</span><span class="tag">Build your estate</span></div>
+    <dl><dt>Problem</dt><dd>“THE HILL”, “THE SHORE”, “VILLA 1/2/3” are unreadable at normal distance; the plan uses only a third of the left column height.</dd>
+    <dt>Fix</dt><dd>Set labels to at least 12px rendered (≈14 SVG units) and enlarge the plan; let it replace the three pick buttons on desktop.</dd></dl>
+    <div class="shots"><a href="screenshots/d-04.jpg"><img src="screenshots/d-04.jpg" alt="Builder"></a><a class="m" href="screenshots/m-04.jpg"><img src="screenshots/m-04.jpg" alt="Builder phone"></a><small>d-04 · m-04</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Six controls for three choices in the builder</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Redundancy / a11y</span><span class="tag">Build your estate</span></div>
+    <dl><dt>Problem</dt><dd>Both the map houses and the three list buttons toggle the same villas. Screen readers announce every villa twice, and the left column becomes busy.</dd>
+    <dt>Fix</dt><dd>Keep one control set (the plan on desktop, list buttons on phones) and hide the other from assistive tech.</dd></dl>
+    <div class="shots"><a href="screenshots/d-04.jpg"><img src="screenshots/d-04.jpg" alt="Builder controls"></a><small>d-04</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>The same photos are reused in several sections</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Image choice</span><span class="tag">Name band, film, events, experiences</span></div>
+    <dl><dt>Problem</dt><dd>The sunset boat photo fills the “LOVINA” letters and is also the film poster. The hillside wedding pavilion and poolside yoga photos appear in both the events row and the experiences strip. Repeats make the site feel smaller than it is.</dd>
+    <dt>Fix</dt><dd>Use a different estate photo for the film poster (e.g. the aerial at sunset) and drop the two repeats from the experiences strip; there are 31 more estate photos available.</dd></dl>
+    <div class="shots"><a href="screenshots/d-07.jpg"><img src="screenshots/d-07.jpg" alt="Duplicates"></a><a href="screenshots/d-08.jpg"><img src="screenshots/d-08.jpg" alt="Film poster"></a><small>d-07 · d-08</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>“Days on the north coast” is crowded with motion</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Congestion</span><span class="tag">Experiences</span></div>
+    <dl><dt>Problem</dt><dd>Heading, a moving line of wave text and a moving photo strip are stacked with almost no space, and the two horizontal movements run at different speeds. The eye has nowhere to rest.</dd>
+    <dt>Fix</dt><dd>Keep one moving element: either the wave text (then make the photos a static row) or the photo strip. Add ~24px between heading and wave.</dd></dl>
+    <div class="shots"><a href="screenshots/d-07.jpg"><img src="screenshots/d-07.jpg" alt="Days"></a><a class="m" href="screenshots/m-07.jpg"><img src="screenshots/m-07.jpg" alt="Days phone"></a><small>d-07 · m-07</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>The film section is tall but mostly empty</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Spacing</span><span class="tag">Film</span></div>
+    <dl><dt>Problem</dt><dd>86% of the screen height is spent on a poster with a centred play button that sits over the boat; the caption hugs the bottom edge and the wave cuts into it.</dd>
+    <dt>Fix</dt><dd>Reduce to ~65vh, move the play button next to the caption, and leave 40px between caption and the wave edge.</dd></dl>
+    <div class="shots"><a href="screenshots/d-08.jpg"><img src="screenshots/d-08.jpg" alt="Film"></a><a href="screenshots/d-09.jpg"><img src="screenshots/d-09.jpg" alt="Film caption"></a><small>d-08 · d-09</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Enquiry layout is unbalanced on desktop</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Alignment / spacing</span><span class="tag">Plan your stay</span></div>
+    <dl><dt>Problem</dt><dd>The left column ends after the address while the form runs twice as tall, leaving a large empty dark area on the left.</dd>
+    <dt>Fix</dt><dd>Make the left column sticky, or add a small photo / WhatsApp button / response-time note to fill it.</dd></dl>
+    <div class="shots"><a href="screenshots/d-11.jpg"><img src="screenshots/d-11.jpg" alt="Enquiry desktop"></a><small>d-11</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Hero buttons and stat labels wrap on phones</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Alignment</span><span class="tag">Hero</span></div>
+    <dl><dt>Problem</dt><dd>“CHECK AVAILABILITY” breaks onto two lines so the two buttons look uneven; “PRIVATE VILLAS”, “GUESTS AT MOST”, “PRIVATE BEACH” each wrap.</dd>
+    <dt>Fix</dt><dd>On phones use “Availability” or stack the buttons full width, and reduce label tracking to ~0.15em.</dd></dl>
+    <div class="shots"><a class="m" href="screenshots/m-00.jpg"><img src="screenshots/m-00.jpg" alt="Hero phone"></a><small>m-00</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Small tap targets in the footer and contact block</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Touch</span><span class="tag">Footer</span></div>
+    <dl><dt>Problem</dt><dd>Measured on the 390px viewport: footer links, legal links and the email link are 21px tall (recommended ≥ 44px); header Enquire is 42px.</dd>
+    <dt>Fix</dt><dd>Give these links <code>padding-block: 12px</code> on phones.</dd></dl>
+    <div class="shots"><a class="m" href="screenshots/m-13.jpg"><img src="screenshots/m-13.jpg" alt="Footer phone"></a><small>m-13</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Villa panels don't lead anywhere</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">UX / a11y</span><span class="tag">Our villas</span></div>
+    <dl><dt>Problem</dt><dd>Panels are keyboard-focusable but have no action: no “Enquire about this villa” or link to its photos. A focusable element that does nothing confuses keyboard users.</dd>
+    <dt>Fix</dt><dd>Add a button per panel that preselects the villa in the builder or the form.</dd></dl>
+    <div class="shots"><a href="screenshots/d-03.jpg"><img src="screenshots/d-03.jpg" alt="Villa panels"></a><small>d-03</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Vertical villa labels repeat the headings</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Redundancy</span><span class="tag">Our villas</span></div>
+    <dl><dt>Problem</dt><dd>Narrow panels show “VILLA 2 · ON THE SHORE” vertically and the villa heading at the bottom, so the same villa is labelled twice in one small panel.</dd>
+    <dt>Fix</dt><dd>Show only the vertical label while collapsed and reveal the heading on expand.</dd></dl>
+    <div class="shots"><a href="screenshots/d-02.jpg"><img src="screenshots/d-02.jpg" alt="Spines"></a><small>d-02</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Some gallery crops don't suit their frame</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Image crop</span><span class="tag">Gallery</span></div>
+    <dl><dt>Problem</dt><dd>The tall slot holds the Hillview roof terrace, which crops to mostly a pillar and canopy; the wide “Villa Lovina beach” entrance loses its sign in the narrow slot on phones.</dd>
+    <dt>Fix</dt><dd>Put landscape-heavy images in wide slots and choose a portrait-friendly photo (a bedroom or the outdoor bale) for the tall slot.</dd></dl>
+    <div class="shots"><a href="screenshots/d-10.jpg"><img src="screenshots/d-10.jpg" alt="Gallery"></a><a class="m" href="screenshots/m-10.jpg"><img src="screenshots/m-10.jpg" alt="Gallery phone"></a><small>d-10 · m-10</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Intro thumbnails preview photos shown again just below</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Repetition</span><span class="tag">Estate intro</span></div>
+    <dl><dt>Problem</dt><dd>The three small photos under the checklist preview the three villas, which then appear full size in the next section. They add clutter without new information.</dd>
+    <dt>Fix</dt><dd>Replace with three facts (bedrooms, beach, pools), or drop them and let the aerial photo run full height.</dd></dl>
+    <div class="shots"><a href="screenshots/d-02.jpg"><img src="screenshots/d-02.jpg" alt="Intro"></a><small>d-02</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>The events heading is small and pushed to the bottom</h3>
+    <div class="tags"><span class="tag sev med">Medium</span><span class="tag">Hierarchy</span><span class="tag">Weddings &amp; retreats</span></div>
+    <dl><dt>Problem</dt><dd>On the first pinned frame the eye lands on the photo above the heading; the heading and button sit at the bottom of a narrow column next to a far larger card.</dd>
+    <dt>Fix</dt><dd>Put heading and line at the top of the column and the photo below, or drop the small photo.</dd></dl>
+    <div class="shots"><a href="screenshots/d-05.jpg"><img src="screenshots/d-05.jpg" alt="Events intro"></a><small>d-05</small></div>
+  </article>
+
+  <h2 id="low">Low</h2>
+
+  <article class="issue">
+    <h3>Social share image is AVIF</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">SEO / sharing</span></div>
+    <dl><dt>Problem</dt><dd><code>og:image</code> points to an .avif; WhatsApp and Facebook previews often fail with AVIF.</dd>
+    <dt>Fix</dt><dd>Add a 1200×630 JPG (<code>app/opengraph-image.jpg</code>).</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>No canonical URL or structured data</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">SEO</span></div>
+    <dl><dt>Problem</dt><dd>One h1 and a meta description are present, but there is no canonical, no hreflang and no <code>LodgingBusiness</code> JSON-LD.</dd>
+    <dt>Fix</dt><dd>Add <code>metadataBase</code> + <code>alternates.canonical</code> and a JSON-LD block with address and email.</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>Wide-tracked capitals used for longer labels</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Readability</span></div>
+    <dl><dt>Problem</dt><dd>The logo style suits short words, but on form labels, legal links and “Kayaking at sunset” captions it slows reading.</dd>
+    <dt>Fix</dt><dd>Keep the logo style for headings, nav and buttons; use sentence case for form labels and captions.</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>Navigation doesn't show where you are</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Wayfinding</span></div>
+    <dl><dt>Problem</dt><dd>On a long single page, no nav item is highlighted for the current section.</dd>
+    <dt>Fix</dt><dd>Highlight the active link with the existing hover wave via IntersectionObserver.</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>Phone menu has only links</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Mobile UX</span></div>
+    <dl><dt>Problem</dt><dd>The full-screen menu has five links and a lot of empty space; no email, address or Facebook.</dd>
+    <dt>Fix</dt><dd>Add the email and a “Plan your stay” button at the bottom of the menu.</dd></dl>
+    <div class="shots"><a class="m" href="screenshots/m-menu.jpg"><img src="screenshots/m-menu.jpg" alt="Phone menu"></a><small>m-menu</small></div>
+  </article>
+
+  <article class="issue">
+    <h3>Date fields show a raw “dd-mm-yyyy” placeholder</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Form polish</span></div>
+    <dl><dt>Problem</dt><dd>Native date inputs show the browser's format mask and icon, which doesn't match the other fields.</dd>
+    <dt>Fix</dt><dd>Acceptable for function; optionally use a styled date range picker.</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>“Villas: 2” stat adds little</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Content</span></div>
+    <dl><dt>Problem</dt><dd>The builder card shows the villa count, which the visitor just chose.</dd>
+    <dt>Fix</dt><dd>Replace with “Private pools: 2” or the combination's beach access.</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>“Tap any photo” on desktop</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Copy</span></div>
+    <dl><dt>Problem</dt><dd>Desktop visitors click, not tap.</dd>
+    <dt>Fix</dt><dd>“Open any photo to see it larger.”</dd></dl>
+  </article>
+
+  <article class="issue">
+    <h3>Many looping animations run at once</h3>
+    <div class="tags"><span class="tag sev low">Low</span><span class="tag">Performance / battery</span></div>
+    <dl><dt>Problem</dt><dd>About a dozen infinite animations (wave edges, wave lines, marquee, wave text, halo, play ripple) keep running even when off screen.</dd>
+    <dt>Fix</dt><dd>Pause animations outside the viewport (add a class from the existing IntersectionObserver).</dd></dl>
+  </article>
+
+  <h2 id="passed">Passed checks</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Console errors / uncaught exceptions</td><td class="ok">None</td></tr>
+    <tr><td>Broken images (after scrolling the whole page)</td><td class="ok">0 of 40</td></tr>
+    <tr><td>Horizontal overflow at 390px</td><td class="ok">None (scroll width 390)</td></tr>
+    <tr><td>Single h1, logical h2/h3 order</td><td class="ok">Yes</td></tr>
+    <tr><td>Image alt text (decorative images empty)</td><td class="ok">Yes</td></tr>
+    <tr><td>Form fields labelled</td><td class="ok">Yes</td></tr>
+    <tr><td>Reduced-motion fallback</td><td class="ok">Yes</td></tr>
+    <tr><td>Anchor links land below the fixed header</td><td class="ok">Yes (16–20px gap)</td></tr>
+  </table>
+
+  <h2 id="optimisation">Storage &amp; performance (done)</h2>
+  <table>
+    <tr><th>Change</th><th>Before</th><th>After</th></tr>
+    <tr><td>Images in <code>public/</code></td><td class="num">71 files · 13 MB</td><td class="num">40 files · 3.6 MB</td></tr>
+    <tr><td>Unused images removed (never referenced by the page)</td><td class="num">31 files · 3.4 MB</td><td class="num">0</td></tr>
+    <tr><td>Used images re-encoded (AVIF, max 1920px, SVT-AV1 CRF 38)</td><td class="num">9.0 MB</td><td class="num">3.6 MB</td></tr>
+    <tr><td>Hero served to desktop / phone</td><td class="num">—</td><td class="num">92 KB / 23 KB</td></tr>
+    <tr><td>Whole page, every image loaded</td><td class="num">—</td><td class="num">≈ 2.5 MB</td></tr>
+    <tr><td>Image variants Vercel can generate per photo</td><td class="num">8 widths × 2 formats</td><td class="num">3–5 widths × AVIF only, cached 1 year</td></tr>
+    <tr><td>Deploy upload excludes audit and tooling output</td><td class="num">—</td><td class="num"><code>.vercelignore</code></td></tr>
+  </table>
+</main>
+
+<footer class="wrap">Generated with agent-browser 0.38.2 against the local production build. Screenshot files: <code>d-NN</code> desktop, <code>m-NN</code> phone, numbered top to bottom.</footer>
+</body>
+</html>

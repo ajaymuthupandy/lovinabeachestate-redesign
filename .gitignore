@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local audit / design tooling output
+/.taste-skill
+/audit/screenshots
+/dogfood-output
+!.env.example
+/audit/after
+/audit/unused.txt
