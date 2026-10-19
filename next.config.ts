@@ -4,13 +4,20 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Sources are already compressed AVIF at max 1920px; keep the variant set small
-    // so Vercel creates and caches as few transformations as possible.
-    formats: ["image/avif"],
+    // Sizes are generated ahead of time (see src/lib/image-loader.ts), so Vercel
+    // serves plain static files: no on-demand resizing, no optimization quota.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     deviceSizes: [640, 1080, 1920],
     imageSizes: [160, 384],
-    qualities: [75],
-    minimumCacheTTL: 60 * 60 * 24 * 365,
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
   },
 };
 
